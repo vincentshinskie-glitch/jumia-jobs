@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Jumia Job Apply · Premium Access</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .job-card {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .jumia-header {
+            background: #f68b1e;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .jumia-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .jumia-logo i {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+
+        .badge-premium {
+            background: white;
+            color: #f68b1e;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-left: auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .badge-premium i {
+            font-size: 0.9rem;
+        }
+
+        .job-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 0;
+        }
+
+        .job-info {
+            padding: 2rem 2rem 2rem 2.5rem;
+            background: white;
+        }
+
+        .job-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .company {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: #64748b;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .company i {
+            color: #f68b1e;
+            background: #fff4e6;
+            padding: 0.3rem;
+            border-radius: 8px;
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0 1.8rem;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tag i {
+            color: #f68b1e;
+            font-size: 0.8rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 1.8rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: #f68b1e;
+        }
+
+        .description {
+            color: #334155;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .description p {
+            margin-bottom: 1rem;
+        }
+
+        .description ul {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .description li {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.95rem;
+        }
+
+        .description li i {
+            color: #22c55e;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .highlight {
+            background: #fff9f0;
+            border-left: 4px solid #f68b1e;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            font-weight: 500;
+            color: #7c2d12;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .highlight i {
+            font-size: 1.2rem;
+            color: #f68b1e;
+        }
+
+        .payment-panel {
+            background: #f8fafc;
+            padding: 2rem 2rem 2rem 1.8rem;
+            border-left: 1px solid #e9eef3;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fee-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #edf2f7;
+            margin-bottom: 1.8rem;
+        }
+
+        .fee-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .fee-amount {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-top: 0.3rem;
+        }
+
+        .fee-amount span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #64748b;
+            letter-spacing: normal;
+        }
+
+        .fee-note {
+            color: #475569;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .fee-note i {
+            color: #f68b1e;
+        }
+
+        .payment-methods {
+            margin: 1.5rem 0 1.2rem;
+        }
+
+        .payment-methods p {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 0.8rem;
+        }
+
+        .method-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.8rem;
+            color: #64748b;
+        }
+
+        .method-icons i {
+            transition: color 0.2s;
+            cursor: default;
+        }
+
+        .method-icons i:hover {
+            color: #f68b1e;
+        }
+
+        .apply-btn {
+            background: #f68b1e;
+            border: none;
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 12px 20px -10px rgba(246, 139, 30, 0.4);
+            margin-top: 0.5rem;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .apply-btn i {
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .apply-btn:hover {
+            background: #e07a10;
+            transform: scale(1.01);
+            box-shadow: 0 16px 24px -8px rgba(246, 139, 30, 0.5);
+        }
+
+        .apply-btn:active {
+            transform: scale(0.99);
+        }
+
+        .apply-btn.disabled {
+            opacity: 0.65;
+            pointer-events: none;
+            background: #b0b8c5;
+            box-shadow: none;
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 1.2rem;
+        }
+
+        .secure-note i {
+            color: #22c55e;
+        }
+
+        /* modal overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s, visibility 0.25s;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            max-width: 420px;
+            width: 100%;
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3);
+            transform: scale(0.95);
+            transition: transform 0.25s;
+            text-align: center;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 70px;
+            height: 70px;
+            background: #fff4e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 2rem;
+            color: #f68b1e;
+        }
+
+        .modal-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-card p {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.8rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .btn-primary {
+            background: #f68b1e;
+            border: none;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #e07a10;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #e2e8f0;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            width: 100%;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        /* PIN modal specific */
+        .pin-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: #f68b1e;
+            box-shadow: 0 0 0 4px rgba(246, 139, 30, 0.15);
+        }
+
+        .pin-hint {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .pin-hint i {
+            color: #f68b1e;
+        }
+
+        .mpesa-line {
+            background: #e8f5e9;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #1b5e20;
+            margin: 0.8rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-size: 1.1rem;
+            border: 1px dashed #4caf50;
+        }
+
+        .mpesa-line i {
+            font-size: 1.2rem;
+        }
+
+        /* toast */
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            white-space: nowrap;
+            max-width: 90vw;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-message i {
+            color: #22c55e;
+            flex-shrink: 0;
+        }
+
+        .toast-message.error i {
+            color: #ef4444;
+        }
+
+        .toast-message.info i {
+            color: #f68b1e;
+        }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .job-content {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-panel {
+                border-left: none;
+                border-top: 1px solid #e9eef3;
+                padding: 2rem;
+            }
+
+            .job-info {
+                padding: 2rem;
+            }
+
+            .job-title {
+                font-size: 1.8rem;
+            }
+
+            .fee-amount {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 0.8rem;
+            }
+
+            .job-card {
+                border-radius: 24px;
+            }
+
+            .jumia-header {
+                padding: 0.9rem 1.5rem;
+            }
+
+            .jumia-logo {
+                font-size: 1.5rem;
+            }
+
+            .jumia-logo i {
+                font-size: 1.7rem;
+            }
+
+            .badge-premium {
+                font-size: 0.7rem;
+                padding: 0.25rem 0.8rem;
+            }
+
+            .job-info {
+                padding: 1.5rem;
+            }
+
+            .payment-panel {
+                padding: 1.5rem;
+            }
+
+            .job-title {
+                font-size: 1.5rem;
+            }
+
+            .fee-card {
+                padding: 1.5rem;
+            }
+
+            .apply-btn {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+
+            .modal-card {
+                padding: 1.5rem;
+            }
+
+            .pin-input {
+                font-size: 1rem;
+                letter-spacing: 6px;
+            }
+        }
+
+        i.fa-solid, i.fa-regular, i.fa-brands {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="job-card">
+        <div class="jumia-header">
+            <div class="jumia-logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Jumia</span>
+            </div>
+            <div class="badge-premium">
+                <i class="fas fa-bolt"></i> PREMIUM ACCESS
+            </div>
+        </div>
+
+        <div class="job-content">
+            <div class="job-info">
+                <h1 class="job-title">Senior Frontend Engineer</h1>
+                <div class="company">
+                    <i class="fas fa-building"></i>
+                    <span>Jumia Technologies · Lagos, Nigeria (Hybrid)</span>
+                </div>
+
+                <div class="meta-tags">
+                    <span class="tag"><i class="fas fa-clock"></i> Full‑time</span>
+                    <span class="tag"><i class="fas fa-chart-line"></i> Mid‑Senior level</span>
+                    <span class="tag"><i class="fas fa-code"></i> React, TypeScript</span>
+                </div>
+
+                <div class="section-title">
+                    <i class="fas fa-briefcase"></i> Job description
+                </div>
+                <div class="description">
+                    <p>We are looking for a passionate Frontend Engineer to build exceptional user experiences for millions of Jumia customers across Africa. You will work with a talented team of designers and backend engineers to deliver high‑impact features.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Develop responsive, high‑performance web applications</li>
+                        <li><i class="fas fa-check-circle"></i> Collaborate with design & product teams to refine UI/UX</li>
+                        <li><i class="fas fa-check-circle"></i> Write clean, maintainable, and testable code</li>
+                        <li><i class="fas fa-check-circle"></i> Optimize applications for speed and scalability</li>
+                    </ul>
+                </div>
+
+                <div class="section-title">
+                    <i class="fas fa-star"></i> Requirements
+                </div>
+                <div class="description">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 4+ years of experience with modern JavaScript frameworks</li>
+                        <li><i class="fas fa-check-circle"></i> Strong proficiency in React, TypeScript, and CSS</li>
+                        <li><i class="fas fa-check-circle"></i> Experience with responsive design and cross‑browser compatibility</li>
+                        <li><i class="fas fa-check-circle"></i> Good understanding of RESTful APIs and state management</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <i class="fas fa-info-circle"></i>
+                    <span><strong>Application fee:</strong> A one‑time fee of <strong>₦2,500</strong> is required to submit your application. Payment is via M‑Pesa to <strong>0739370551</strong>.</span>
+                </div>
+            </div>
+
+            <div class="payment-panel">
+                <div class="fee-card">
+                    <div class="fee-label">
+                        <i class="fas fa-tag"></i> Application fee
+                    </div>
+                    <div class="fee-amount">
+                        ₦2,500 <span>NGN</span>
+                    </div>
+                    <div class="fee-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure payment · One‑time charge</span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <p><i class="fas fa-credit-card" style="color: #f68b1e; margin-right: 6px;"></i> We accept</p>
+                    <div class="method-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fas fa-mobile-alt"></i>
+                        <i class="fas fa-university"></i>
+                    </div>
+                </div>
+
+                <button class="apply-btn" id="applyButton">
+                    <i class="fas fa-lock"></i> Pay & Apply
+                </button>
+
+                <div class="secure-note">
+                    <i class="fas fa-lock"></i>
+                    <span>256‑bit SSL encrypted · Your data is safe</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment confirmation modal (step 1) -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Confirm M‑Pesa payment</h3>
+            <p>You are about to pay <strong>₦2,500</strong> to apply for the <strong>Senior Frontend Engineer</strong> position.</p>
+            <div class="mpesa-line">
+                <i class="fas fa-phone-alt"></i> 0739370551
+            </div>
+            <p style="font-size:0.9rem; margin-bottom: 1.2rem;">Send the payment to the M‑Pesa number above, then click "I have paid" to enter your PIN.</p>
+            <div class="modal-actions">
+                <button class="btn-primary" id="confirmPayBtn">
+                    <i class="fas fa-check-circle"></i> I have paid
+                </button>
+                <button class="btn-outline" id="cancelModalBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIN entry modal (step 2) -->
+    <div class="modal-overlay" id="pinModal">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <i class="fas fa-key"></i>
+            </div>
+            <h3>Enter M‑Pesa PIN</h3>
+            <p>Enter your M‑Pesa PIN to confirm the payment of <strong>₦2,500</strong> to <strong>0739370551</strong>.</p>
+            <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+            <div class="pin-hint">
+                <i class="fas fa-lock"></i> Your PIN is secure and will not be stored
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="submitPinBtn">
+                    <i class="fas fa-paper-plane"></i> Confirm Payment
+                </button>
+                <button class="btn-outline" id="cancelPinBtn">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-message" id="toast">
+        <i class="fas fa-check-circle"></i> <span id="toastText">Payment successful! Your application has been submitted.</span>
+    </div>
+
+    <script>
+        (function() {
+            const applyButton = document.getElementById('applyButton');
+            const paymentModal = document.getElementById('paymentModal');
+            const pinModal = document.getElementById('pinModal');
+            const confirmPayBtn = document.getElementById('confirmPayBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const submitPinBtn = document.getElementById('submitPinBtn');
+            const cancelPinBtn = document.getElementById('cancelPinBtn');
+            const pinInput = document.getElementById('pinInput');
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+
+            let isPaid = false;
+            let toastTimeout = null;
+
+            // --- helper: show toast ---
+            function showToast(message, type = 'success') {
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastText.textContent = message;
+                const icon = toast.querySelector('i');
+                if (type === 'info') {
+                    icon.className = 'fas fa-info-circle';
+                    icon.style.color = '#f68b1e';
+                } else if (type === 'error') {
+                    icon.className = 'fas fa-exclamation-circle';
+                    icon.style.color = '#ef4444';
+                } else {
+                    icon.className = 'fas fa-check-circle';
+                    icon.style.color = '#22c55e';
+                }
+                toast.classList.add('show');
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3800);
+            }
+
+            // --- close all modals ---
+            function closeAllModals() {
+                paymentModal.classList.remove('active');
+                pinModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // --- open payment modal ---
+            applyButton.addEventListener('click', function() {
+                if (isPaid) {
+                    showToast('You have already paid. Your application is being processed.', 'info');
+                    return;
+                }
+                paymentModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // --- cancel payment modal ---
+            cancelModalBtn.addEventListener('click', closeAllModals);
+
+            // --- overlay click to close ---
+            paymentModal.addEventListener('click', function(e) {
+                if (e.target === paymentModal) closeAllModals();
+            });
+            pinModal.addEventListener('click', function(e) {
+                if (e.target === pinModal) closeAllModals();
+            });
+
+            // --- step 1: "I have paid" → show PIN modal ---
+            confirmPayBtn.addEventListener('click', function() {
+                paymentModal.classList.remove('active');
+                pinModal.classList.add('active');
+                // focus the pin input after a small delay for animation
+                setTimeout(() => pinInput.focus(), 250);
+                // reset pin field
+                pinInput.value = '';
+            });
+
+            // --- step 2: submit PIN ---
+            submitPinBtn.addEventListener('click', function() {
+                const pin = pinInput.value.trim();
+
+                // validate: must be exactly 4 digits
+                if (!/^\d{4}$/.test(pin)) {
+                    showToast('Please enter a valid 4-digit M‑Pesa PIN.', 'error');
+                    pinInput.focus();
+                    return;
+                }
+
+                // simulate PIN verification (any 4-digit PIN works for demo)
+                // In a real app you would call an API here.
+                submitPinBtn.disabled = true;
+                submitPinBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Verifying...';
+
+                setTimeout(() => {
+                    // success
+                    isPaid = true;
+                    closeAllModals();
+
+                    // update apply button
+                    applyButton.innerHTML = '<i class="fas fa-check-circle"></i> Applied ✓';
+                    applyButton.classList.add('disabled');
+                    applyButton.style.background = '#22c55e';
+                    applyButton.style.boxShadow = '0 8px 16px -6px rgba(34, 197, 94, 0.3)';
+
+                    showToast('Payment successful! Your application has been submitted.', 'success');
+
+                    // reset submit button state
+                    submitPinBtn.disabled = false;
+                    submitPinBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Confirm Payment';
+                }, 900);
+            });
+
+            // --- cancel PIN modal (back to payment modal) ---
+            cancelPinBtn.addEventListener('click', function() {
+                pinModal.classList.remove('active');
+                paymentModal.classList.add('active');
+                pinInput.value = '';
+            });
+
+            // --- allow pressing Enter in PIN input ---
+            pinInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitPinBtn.click();
+                }
+            });
+
+            // --- restrict PIN input to digits only ---
+            pinInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '').slice(0, 4);
+            });
+
+            // --- prevent background scroll when modal open ---
+            const observer = new MutationObserver(() => {
+                const anyModalOpen = paymentModal.classList.contains('active') || pinModal.classList.contains('active');
+                document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+            });
+            observer.observe(paymentModal, { attributes: true, attributeFilter: ['class'] });
+            observer.observe(pinModal, { attributes: true, attributeFilter: ['class'] });
+        })();
+    </script>
+</body>
+</html>
